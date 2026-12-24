@@ -54,6 +54,7 @@ from hyprland_config._hyprlang import (
 )
 from hyprland_config._lua import (
     LuaFile,
+    LuaNotFoundError,
     LuaReaderError,
     define_submap_to_lua,
     dispatch_to_lua,
@@ -206,6 +207,7 @@ __all__ = [
     "LAYER_BOOL_EFFECTS",
     "LAYERRULE_V3_VERSION",
     "LuaFile",
+    "LuaNotFoundError",
     "LuaReaderError",
     "MigrationResult",
     "ParseError",

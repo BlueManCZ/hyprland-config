@@ -15,6 +15,7 @@ import pytest
 from hyprland_config import (
     Assignment,
     Keyword,
+    LuaNotFoundError,
     LuaReaderError,
     load_lua,
     parse_string,
@@ -750,6 +751,13 @@ class TestExcludeSourcesOnLuaDocument:
 
 
 class TestErrors:
+    def test_missing_interpreter(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+        path = _write_lua(tmp_path, "hl.config({ general = { gaps_in = 5 } })\n")
+        monkeypatch.delenv("HYPRLAND_CONFIG_LUA", raising=False)
+        monkeypatch.setenv("PATH", str(tmp_path))
+        with pytest.raises(LuaNotFoundError):
+            load_lua(path)
+
     def test_missing_file(self, tmp_path: Path) -> None:
         with pytest.raises(LuaReaderError, match="lua failed to load"):
             load_lua(tmp_path / "does_not_exist.lua")
