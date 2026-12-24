@@ -23,10 +23,11 @@ from hyprland_config._lua._emit import (
     serialize_lua_file,
     serialize_lua_tree,
 )
-from hyprland_config._lua._read import LuaReaderError, load_lua
+from hyprland_config._lua._read import LuaNotFoundError, LuaReaderError, load_lua
 
 __all__ = [
     "LuaFile",
+    "LuaNotFoundError",
     "LuaReaderError",
     "define_submap_to_lua",
     "dispatch_to_lua",

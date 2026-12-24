@@ -37,6 +37,6 @@ Module layout:
 - :mod:`._dispatchers` — Lua ``hl.dsp.*`` → Hyprlang dispatcher mapping.
 """
 
-from hyprland_config._lua._read._runner import LuaReaderError, load_lua
+from hyprland_config._lua._read._runner import LuaNotFoundError, LuaReaderError, load_lua
 
-__all__ = ["LuaReaderError", "load_lua"]
+__all__ = ["LuaNotFoundError", "LuaReaderError", "load_lua"]

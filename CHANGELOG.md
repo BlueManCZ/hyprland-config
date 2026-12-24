@@ -5,6 +5,12 @@ All notable changes to hyprland-config will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- `LuaNotFoundError`, a subclass of `LuaReaderError` raised when no `lua` interpreter is installed, so callers can tell a missing package from a broken config. https://github.com/BlueManCZ/hyprmod/issues/131
+
 ## [0.9.21] - 2026-11-14
 
 ### Added

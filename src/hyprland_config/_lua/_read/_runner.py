@@ -4,10 +4,10 @@ Drives the Lua wrapper script (``_wrapper.lua``) via subprocess, parses
 the JSON records it writes, and feeds them to
 :func:`._records.records_to_document`.
 
-The only runtime requirement is a ``lua`` binary on ``PATH``. Any
-machine running Hyprland 0.55+ with a Lua config has one — if it
-didn't, Hyprland itself couldn't load the config. :func:`load_lua`
-raises :class:`LuaReaderError` with a clear message when ``lua`` is
+The only runtime requirement is a ``lua`` binary on ``PATH``.
+Running a Lua config in Hyprland doesn't imply having one: Hyprland links
+the Lua library, not the interpreter. :func:`load_lua`
+raises :class:`LuaNotFoundError` with a clear message when ``lua`` is
 missing so calling code can surface that to the user.
 """
 
@@ -63,6 +63,14 @@ class LuaReaderError(ParseError):
     """
 
 
+class LuaNotFoundError(LuaReaderError):
+    """Raised when no ``lua`` interpreter is installed.
+
+    Separate from other read failures because the config itself is fine:
+    the fix is to install a package, not to edit the file.
+    """
+
+
 def load_lua(path: str | Path) -> Document:
     """Parse a Hyprland Lua config file and return a :class:`Document`.
 
@@ -85,7 +93,7 @@ def _run_wrapper(path: Path) -> list[dict[str, Any]]:
     """Invoke the Lua wrapper and parse the records it writes."""
     lua = _find_lua()
     if lua is None:
-        raise LuaReaderError(
+        raise LuaNotFoundError(
             "the `lua` interpreter is required to read Lua-mode Hyprland "
             "configs; install it via your distro's package manager "
             "(usually `lua` or `lua5.4`) and try again."

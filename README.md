@@ -239,7 +239,7 @@ config.set("decoration:rounding", 8) # works the same as on Hyprlang configs
 config.save()                        # writes Lua back, not Hyprlang
 ```
 
-Under the hood `load_lua()` shells out to a `lua` interpreter to run the user's config under a sandboxed `hl.*` shim and captures the effects. Comments, blank lines, and the user's own local variables are not preserved — only the `hl.*` calls the config produces. If `lua` is missing from `PATH`, `LuaReaderError` (a subclass of `ParseError`) is raised with a clear message.
+Under the hood `load_lua()` shells out to a `lua` interpreter to run the user's config under a sandboxed `hl.*` shim and captures the effects. Comments, blank lines, and the user's own local variables are not preserved — only the `hl.*` calls the config produces. If `lua` is missing from `PATH`, `LuaNotFoundError` is raised. It subclasses `LuaReaderError`, which covers every other read failure and is itself a `ParseError`.
 
 Because of that, `save()` rewrites each modified file rather than patching lines in place, and only the files that changed are touched (`Document.lua` records which format the document came from). Sub-files stay split: each `require()` position is re-emitted as a `require()` call instead of being inlined into the parent. A rewritten file leads with its own `hl.config({...})` block, so an option the parent sets *after* a `require()` that sets the same key will lose to the required file on the next load.
 
