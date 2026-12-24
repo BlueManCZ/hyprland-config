@@ -94,7 +94,7 @@ wheels = [
 
 [[package]]
 name = "hyprland-config"
-version = "0.9.21"
+version = "0.9.22"
 source = { editable = "." }
 dependencies = [
     { name = "hyprland-schema" },
