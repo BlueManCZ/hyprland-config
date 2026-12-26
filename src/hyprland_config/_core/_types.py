@@ -197,7 +197,7 @@ def normalize_gradient_string(value: str) -> str:
         return value
     out: list[str] = []
     for token in tokens:
-        if token.endswith("deg") or token.startswith("0x") or "(" in token:
+        if token.endswith("deg") or token.startswith(("0x", "0X")) or "(" in token:
             out.append(token)
         elif _HEX_ARGB_RE.fullmatch(token):
             # Bare ``AARRGGBB`` token — the prefix check above already
