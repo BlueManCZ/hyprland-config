@@ -2,7 +2,7 @@
 
 import pytest
 
-from hyprland_config import Color, parse_version
+from hyprland_config import Color, normalize_gradient_string, parse_version
 from hyprland_config._core._types import Gradient, Vec2
 
 
@@ -65,6 +65,12 @@ class TestColor:
 
 
 class TestGradient:
+    def test_normalize_mixed_hex_prefixes(self):
+        value = "0XFF112233 0xff445566 ff778899 45deg"
+        expected = "0xFF112233 0xff445566 0xff778899 45deg"
+        assert normalize_gradient_string(value) == expected
+        assert Gradient.parse(expected) == Gradient.parse(value)
+
     def test_parse_two_colors_with_angle(self):
         g = Gradient.parse("rgba(33ccffee) rgba(00ff99ee) 45deg")
         assert len(g.colors) == 2
