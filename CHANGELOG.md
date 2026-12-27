@@ -5,6 +5,12 @@ All notable changes to hyprland-config will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- `normalize_gradient_string()` turns a `0X` color prefix into `0x`. It used to add a second prefix (`0x0XFF112233`), which no longer parsed.
+
 ## [0.9.22] - 2026-12-24
 
 ### Added
