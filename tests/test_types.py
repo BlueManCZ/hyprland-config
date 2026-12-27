@@ -67,7 +67,7 @@ class TestColor:
 class TestGradient:
     def test_normalize_mixed_hex_prefixes(self):
         value = "0XFF112233 0xff445566 ff778899 45deg"
-        expected = "0XFF112233 0xff445566 0xff778899 45deg"
+        expected = "0xFF112233 0xff445566 0xff778899 45deg"
         assert normalize_gradient_string(value) == expected
         assert Gradient.parse(expected) == Gradient.parse(value)
 

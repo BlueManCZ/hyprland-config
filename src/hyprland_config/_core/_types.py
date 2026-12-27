@@ -186,8 +186,9 @@ def normalize_gradient_string(value: str) -> str:
     Hyprland's IPC reports gradients as bare hex tokens followed by an
     angle (``"eeb4e718 ee00ff99 45deg"``), but the config-file parser
     requires ``0x``-prefixed colors or ``rgba(...)`` wrapping. This
-    adds the ``0x`` prefix to any bare ``AARRGGBB`` token, leaving
-    already-wrapped colors and the trailing ``Ndeg`` untouched.
+    adds the ``0x`` prefix to any bare ``AARRGGBB`` token and lowercases
+    a ``0X`` prefix, which Hyprland rejects. ``rgba(...)`` colors and the
+    trailing ``Ndeg`` are left untouched.
 
     Strings that don't look like gradients (no trailing ``deg``) pass
     through unchanged — callers should gate on schema option type.
@@ -197,12 +198,6 @@ def normalize_gradient_string(value: str) -> str:
         return value
     out: list[str] = []
     for token in tokens:
-        if token.endswith("deg") or token.startswith(("0x", "0X")) or "(" in token:
-            out.append(token)
-        elif _HEX_ARGB_RE.fullmatch(token):
-            # Bare ``AARRGGBB`` token — the prefix check above already
-            # filtered out the ``0x``-wrapped form.
-            out.append(f"0x{token}")
-        else:
-            out.append(token)
+        m = _HEX_ARGB_RE.fullmatch(token)
+        out.append(f"0x{m.group(1)}" if m else token)
     return " ".join(out)
